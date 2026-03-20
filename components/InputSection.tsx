@@ -79,20 +79,19 @@ export function InputSection() {
     <div className="w-full max-w-lg mx-auto">
       <Tabs defaultValue="code">
         <TabsList className="w-full">
-          <TabsTrigger value="code">Enter Bet Code</TabsTrigger>
+          <TabsTrigger value="code">Enter Bet Details</TabsTrigger>
           <TabsTrigger value="upload">Upload Slip</TabsTrigger>
         </TabsList>
 
         <TabsContent value="code">
           <div className="flex flex-col gap-3">
-            <input
-              type="text"
+            <textarea
               value={betCode}
               onChange={e => setBetCode(e.target.value)}
-              onKeyDown={e => e.key === 'Enter' && analyzeCode()}
-              placeholder="Enter your bet code (e.g. ABC123XYZ)"
+              placeholder={`Paste your bet details here, e.g.\n\nMatch: Man City vs Arsenal\nMarket: Match Result\nSelection: Man City\nOdds: 2.10\n\nMatch: Liverpool vs Chelsea\nMarket: BTTS\nSelection: Yes\nOdds: 1.75\n\nStake: $20`}
               disabled={loading}
-              className="w-full bg-[#111118] border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:ring-2 focus:ring-[#7c3aed]/50 focus:border-[#7c3aed]/50 transition-all"
+              rows={8}
+              className="w-full bg-[#111118] border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:ring-2 focus:ring-[#7c3aed]/50 focus:border-[#7c3aed]/50 transition-all resize-none leading-relaxed"
             />
             <Button
               size="lg"

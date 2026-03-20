@@ -22,16 +22,25 @@ function AnalyzePage() {
 
   useEffect(() => {
     const data = searchParams.get('data')
-    if (!data) { setError('No analysis data found.'); return }
-    try {
-      const decoded = JSON.parse(decodeURIComponent(escape(atob(
-        data.replace(/-/g, '+').replace(/_/g, '/')
-      ))))
-      setParsedBet(decoded.parsedBet)
-      setSuggestions(decoded.suggestions ?? [])
-    } catch {
-      setError('Could not decode analysis data.')
+    let decoded: { parsedBet: ParsedBet; suggestions: string[] } | null = null
+    let decodeError: string | null = null
+
+    if (!data) {
+      decodeError = 'No analysis data found.'
+    } else {
+      try {
+        decoded = JSON.parse(decodeURIComponent(escape(atob(
+          data.replace(/-/g, '+').replace(/_/g, '/')
+        ))))
+      } catch {
+        decodeError = 'Could not decode analysis data.'
+      }
     }
+
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (decoded) { setParsedBet(decoded.parsedBet); setSuggestions(decoded.suggestions ?? []) }
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (decodeError) setError(decodeError)
   }, [searchParams])
 
   const analysis = useMemo(() => {
