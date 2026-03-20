@@ -17,7 +17,7 @@ No test suite exists yet.
 
 Requires `.env.local` with:
 ```
-GEMINI_API_KEY=AIza...
+ANTHROPIC_API_KEY=sk-ant-...
 ```
 
 ## Architecture
@@ -34,7 +34,7 @@ This is a stateless Next.js 16 App Router app. No database — all analysis happ
 
 ### Key lib files
 
-- **`lib/claude.ts`** — all Gemini API calls. Three exports: `parseBetCode`, `parseBetImage`, `generateSuggestions`. All Gemini errors are caught and converted to user-friendly messages via `friendlyError()`. Gemini output is always stripped of code fences then Zod-validated before use.
+- **`lib/claude.ts`** — all Claude API calls (Anthropic). Three exports: `parseBetCode`, `parseBetImage`, `generateSuggestions`. Uses `claude-opus-4-6`. All API errors are caught and converted to user-friendly messages via `friendlyError()`. Output is always stripped of code fences then Zod-validated before use.
 - **`lib/analysis.ts`** — pure functions, no I/O. `analyzeBet()` is the main entry point called by `useMemo` on every leg toggle. Risk score formula: `(n * 5) + ((avgOdds - 1) * 12) + (stdDev * 15)`, clamped 0–100.
 - **`lib/types.ts`** — TypeScript interfaces + Zod schemas. `ParsedBetRaw` / `ParsedBetRawSchema` represent the shape Gemini returns; `ParsedBet` / `BetLeg` are the enriched runtime types (with `id`, `impliedProbability`, `isActive` added server-side).
 - **`lib/rateLimit.ts`** — in-memory sliding window, 10 req/min/IP. Resets on process restart.

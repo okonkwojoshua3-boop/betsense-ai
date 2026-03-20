@@ -24,7 +24,9 @@ function AnalyzePage() {
     const data = searchParams.get('data')
     if (!data) { setError('No analysis data found.'); return }
     try {
-      const decoded = JSON.parse(Buffer.from(data, 'base64url').toString())
+      const decoded = JSON.parse(decodeURIComponent(escape(atob(
+        data.replace(/-/g, '+').replace(/_/g, '/')
+      ))))
       setParsedBet(decoded.parsedBet)
       setSuggestions(decoded.suggestions ?? [])
     } catch {

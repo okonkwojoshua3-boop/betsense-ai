@@ -59,7 +59,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ success: true, parsedBet, suggestions })
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Image analysis failed.'
-    console.error('[/api/analyze/upload]', message)
+    console.error('[/api/analyze/upload] Full error:', err)
     return NextResponse.json({ success: false, error: message }, { status: 500 })
   }
 }

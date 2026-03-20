@@ -31,7 +31,7 @@ export function InputSection() {
   }, [loading])
 
   async function analyzeCode() {
-    if (!betCode.trim()) { toast.error('Paste your bet code first.'); return }
+    if (!betCode.trim()) { toast.error('Enter your bet code first.'); return }
     setLoading(true)
     try {
       const res = await fetch('/api/analyze/code', {
@@ -67,7 +67,11 @@ export function InputSection() {
   }
 
   function navigateToResults(parsedBet: ParsedBet, suggestions: string[]) {
-    const param = Buffer.from(JSON.stringify({ parsedBet, suggestions })).toString('base64url')
+    const json = JSON.stringify({ parsedBet, suggestions })
+    const param = btoa(unescape(encodeURIComponent(json)))
+      .replace(/\+/g, '-')
+      .replace(/\//g, '_')
+      .replace(/=/g, '')
     router.push(`/analyze?data=${param}`)
   }
 
@@ -75,19 +79,20 @@ export function InputSection() {
     <div className="w-full max-w-lg mx-auto">
       <Tabs defaultValue="code">
         <TabsList className="w-full">
-          <TabsTrigger value="code">Paste Code</TabsTrigger>
+          <TabsTrigger value="code">Enter Bet Code</TabsTrigger>
           <TabsTrigger value="upload">Upload Slip</TabsTrigger>
         </TabsList>
 
         <TabsContent value="code">
           <div className="flex flex-col gap-3">
-            <textarea
+            <input
+              type="text"
               value={betCode}
               onChange={e => setBetCode(e.target.value)}
-              placeholder={`e.g. Man City to win 1.80\nOver 2.5 goals 1.90\nBTTS 1.75\n\nOr paste a full bet slip text...`}
-              rows={7}
+              onKeyDown={e => e.key === 'Enter' && analyzeCode()}
+              placeholder="Enter your bet code (e.g. ABC123XYZ)"
               disabled={loading}
-              className="w-full bg-[#111118] border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder-white/20 resize-none focus:outline-none focus:ring-2 focus:ring-[#7c3aed]/50 focus:border-[#7c3aed]/50 transition-all"
+              className="w-full bg-[#111118] border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:ring-2 focus:ring-[#7c3aed]/50 focus:border-[#7c3aed]/50 transition-all"
             />
             <Button
               size="lg"
